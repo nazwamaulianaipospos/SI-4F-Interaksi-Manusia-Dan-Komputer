@@ -1,0 +1,1202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Destinasi</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!--BACK TO HOME-->
+<div class="back-home">
+    <a href="index.html">
+        ← Kembali ke Beranda
+    </a>
+</div>
+    <!-- SEARCH BOX -->
+<div class="search-box">
+    <div class="search-item">
+        <label>Tujuan</label>
+        <input type="text" placeholder="Mau ke mana?">
+    </div>
+
+    <div class="search-item">
+        <label>Tanggal Berangkat</label>
+        <input type="date">
+    </div>
+
+    <div class="search-item">
+        <label>Tanggal Pulang</label>
+        <input type="date">
+    </div>
+
+    <div class="search-item">
+        <label>Orang</label>
+        <select>
+            <option>1 Orang</option>
+            <option>2 Orang</option>
+            <option>3 Orang</option>
+            <option>4+ Orang</option>
+        </select>
+    </div>
+    <button class="search-btn" onclick="searchTrip()">
+        🔍 Cari
+    </button>
+</div>
+
+<!-- POPUP SEARCH -->
+<div class="ticket-popup" id="ticketPopup">
+
+    <div class="ticket-box">
+
+        <div class="ticket-top">
+
+            <h2>Hasil Pencarian Tiket</h2>
+
+            <span onclick="closeTicketPopup()">✕</span>
+
+        </div>
+
+        <div class="ticket-list">
+
+            <!-- ITEM -->
+            <div class="ticket-card">
+
+                <div class="ticket-left">
+                    <h3>Bali</h3>
+                    <p>Jakarta → Bali</p>
+                </div>
+
+                <div class="ticket-center">
+                    <h4>Rp 1.200.000</h4>
+                    <span>08:00 • Garuda Indonesia</span>
+                </div>
+
+                <button onclick="bookTicket()">
+    Pesan
+</button>
+
+            </div>
+
+            <!-- ITEM -->
+            <div class="ticket-card">
+
+                <div class="ticket-left">
+                    <h3>Lombok</h3>
+                    <p>Jakarta → Lombok</p>
+                </div>
+
+                <div class="ticket-center">
+                    <h4>Rp 980.000</h4>
+                    <span>10:30 • Citilink</span>
+                </div>
+
+                <button onclick="bookTicket()">
+    Pesan
+</button>
+
+            </div>
+
+            <!-- ITEM -->
+            <div class="ticket-card">
+
+                <div class="ticket-left">
+                    <h3>Jepang</h3>
+                    <p>Jakarta → Tokyo</p>
+                </div>
+
+                <div class="ticket-center">
+                    <h4>Rp 5.500.000</h4>
+                    <span>22:00 • ANA Airlines</span>
+                </div>
+
+                <button onclick="bookTicket()">
+    Pesan
+</button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+<div class="notif" id="notif">
+    Tiket berhasil dipesan ✅
+</div>
+
+<!-- POPUP BERHASIL -->
+<div class="success-popup" id="successPopup">
+
+    <div class="success-box">
+
+        <div class="success-icon">
+            ✈
+        </div>
+
+        <h2>Pemesanan Berhasil</h2>
+
+        <p>
+            Tiket perjalanan kamu berhasil dipesan.
+            Selamat menikmati liburan ✨
+        </p>
+
+        <button onclick="closeSuccessPopup()">
+            Oke Siap
+        </button>
+
+    </div>
+
+</div>
+
+    <section class="section" id="destinasi">
+    <h2>Kategori Destinasi</h2>
+    <div class="category-container">
+        <div class="category-card"
+        onclick="showDestinations('Gunung')">
+            <div class="category-image"></div>
+            <div class="category-text">
+                Gunung
+            </div>
+        </div>
+
+        <div class="category-card"
+        onclick="showDestinations('Pantai')">
+            <div class="category-image"></div>
+            <div class="category-text">
+                Pantai
+            </div>
+        </div>
+
+        <div class="category-card"
+        onclick="showDestinations('Kota')">
+            <div class="category-image"></div>
+            <div class="category-text">
+                Kota
+            </div>
+        </div>
+
+        <div class="category-card"
+        onclick="showDestinations('Luar Negeri')">
+            <div class="category-image"></div>
+            <div class="category-text">
+                Luar Negeri
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- HASIL DESTINASI -->
+<section class="destination-result"
+id="destinationResult">
+    <div class="destination-result-top">
+        <h2 id="destinationTitle">
+            Destinasi
+        </h2>
+    </div>
+
+    <div class="destination-grid"
+    id="destinationGrid">
+    </div>
+</section>
+
+    <!-- DESTINASI POPULER -->
+
+<section class="section" id="populer">
+
+    <h2>Destinasi Populer</h2>
+
+    <div class="destination-container">
+
+        <div class="destination-card"
+onclick="showDestination('bali')">
+
+            <div class="destination-image"
+            style="background-image:url('https://images.unsplash.com/photo-1537996194471-e657df975ab4?q=80&w=1200');">
+            </div>
+
+            <div class="destination-content">
+
+                <h3>Bali</h3>
+
+                <p>Rp 1.000.000</p>
+
+                <button
+class="detail-btn"
+onclick="openDestination('bali')">
+
+    Lihat Detail
+
+</button>
+
+            </div>
+
+        </div>
+
+        <div class="destination-card"
+onclick="showDestination('lombok')">
+
+            <div class="destination-image"
+            style="background-image:url('https://images.unsplash.com/photo-1528127269322-539801943592?q=80&w=1200');">
+            </div>
+
+            <div class="destination-content">
+
+                <h3>Lombok</h3>
+
+                <p>Rp 950.000</p>
+
+                <button
+class="detail-btn"
+onclick="openDestination('lombok')">
+
+    Lihat Detail
+
+</button>
+
+            </div>
+
+        </div>
+
+        <div class="destination-card"
+onclick="showDestination('jogja')">
+
+            <div class="destination-image"
+            style="background-image:url('https://images.unsplash.com/photo-1555899434-94d1368aa7af?q=80&w=1200');">
+            </div>
+
+            <div class="destination-content">
+
+                <h3>Yogyakarta</h3>
+
+                <p>Rp 800.000</p>
+
+                <button
+class="detail-btn"
+onclick="openDestination('jogja')">
+
+    Lihat Detail
+
+</button>
+
+            </div>
+
+        </div>
+
+        <div class="destination-card"
+onclick="showDestination('jepang')">
+
+            <div class="destination-image"
+            style="background-image:url('https://images.unsplash.com/photo-1540959733332-eab4deabeeaf?q=80&w=1200');">
+            </div>
+
+            <div class="destination-content">
+
+                <h3>Jepang</h3>
+
+                <p>Rp 5.000.000</p>
+
+                <button
+class="detail-btn"
+onclick="openDestination('jepang')">
+
+    Lihat Detail
+
+</button>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- DESTINATION DETAIL MODAL -->
+<div id="destinationDetail"
+class="destination-detail">
+
+    <div class="destination-detail-box">
+
+        <!-- HERO -->
+        <div class="detail-hero">
+
+            <img
+            id="detailImage"
+            src=""
+            alt="Destination">
+
+            <div class="detail-overlay">
+
+                <div class="detail-badge">
+                    ✨ DESTINASI POPULER
+                </div>
+
+                <h1 id="detailTitle">
+                    Bali
+                </h1>
+
+                <p id="detailSubtitle">
+                    Liburan premium terbaik
+                </p>
+
+            </div>
+
+            <!-- CLOSE -->
+            <button
+            class="close-destination"
+            onclick="closeDestination()">
+
+                ✕
+
+            </button>
+
+        </div>
+
+        <!-- CONTENT -->
+        <div class="detail-content">
+
+            <!-- DESC -->
+            <div class="detail-box">
+
+                <h2>
+                    Tentang Destinasi
+                </h2>
+
+                <p id="detailDesc"></p>
+
+            </div>
+
+            <!-- INFO -->
+            <div class="detail-box">
+
+                <h2>
+                    Informasi
+                </h2>
+
+                <div class="info-grid">
+
+                    <div class="info-item">
+                        📍 <span id="detailLocation"></span>
+                    </div>
+
+                    <div class="info-item">
+                        ⭐ <span id="detailRating"></span>
+                    </div>
+
+                    <div class="info-item">
+                        💰 <span id="detailPrice"></span>
+                    </div>
+
+                    <div class="info-item">
+                        🌤 <span id="detailWeather"></span>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- GALLERY -->
+            <div class="detail-box">
+
+                <h2>
+                    Galeri
+                </h2>
+
+                <div class="detail-gallery">
+
+                    <img id="gallery1">
+                    <img id="gallery2">
+                    <img id="gallery3">
+
+                </div>
+
+            </div>
+
+            <!-- BUTTON -->
+<button
+class="detail-book-btn"
+onclick="pesanDestinasi()">
+
+    Pesan Tiket Sekarang
+
+</button>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- SUCCESS NOTIFICATION -->
+<div id="successNotif" class="success-notif">
+
+    <div class="success-notif-box">
+
+        <div class="success-check">
+            ✓
+        </div>
+
+        <h2>
+            Tiket Berhasil Dipesan
+        </h2>
+
+        <p id="notifText">
+            Destinasi berhasil ditambahkan
+        </p>
+
+    </div>
+
+</div>
+
+
+<!-- POPUP DESTINASI -->
+<div class="destination-popup" id="destinationPopup">
+
+    <div class="destination-popup-box">
+
+        <div class="destination-popup-top">
+
+            <h2 id="popupTitle">
+                Pilih Destinasi
+            </h2>
+
+            <span onclick="closeDestinationPopup()">
+                ✕
+            </span>
+
+        </div>
+
+        <div class="destination-list" id="destinationList">
+
+        </div>
+    </div>
+</div>
+
+<script>
+/* =========================
+   SEARCH TIKET
+========================= */
+
+const ticketPopup =
+document.getElementById("ticketPopup");
+
+const successPopup =
+document.getElementById("successPopup");
+
+function searchTrip(){
+
+    /* CEK LOGIN */
+if(!currentUser){
+
+    showNotif(
+        '🔒 Harus Login',
+        'Silakan login terlebih dahulu sebelum memesan tiket'
+    );
+
+    showLogin();
+
+    return;
+}
+    const tujuan =
+    document.querySelector(
+        '.search-item input[type="text"]'
+    ).value;
+
+    const tanggalBerangkat =
+    document.querySelectorAll(
+        '.search-item input[type="date"]'
+    )[0].value;
+
+    const tanggalPulang =
+    document.querySelectorAll(
+        '.search-item input[type="date"]'
+    )[1].value;
+
+    if(
+        tujuan === '' ||
+        tanggalBerangkat === '' ||
+        tanggalPulang === ''
+    ){
+
+        showNotif(
+            '⚠ Peringatan',
+            'Lengkapi data perjalanan terlebih dahulu'
+        );
+
+        return;
+    }
+
+    ticketPopup.style.display = "flex";
+}
+
+function closeTicketPopup(){
+
+    ticketPopup.style.display = "none";
+}
+
+function bookTicket(){
+
+    ticketPopup.style.display = "none";
+
+    successPopup.style.display = "flex";
+}
+
+function closeSuccessPopup(){
+
+    successPopup.style.display = "none";
+
+    // RESET FORM
+    document.querySelector(
+        '.search-item input[type="text"]'
+    ).value = '';
+
+    document.querySelectorAll(
+        '.search-item input[type="date"]'
+    )[0].value = '';
+
+    document.querySelectorAll(
+        '.search-item input[type="date"]'
+    )[1].value = '';
+
+    document.querySelector(
+        '.search-item select'
+    ).selectedIndex = 0;
+
+    showNotif(
+        '✅ Berhasil',
+        'Tiket berhasil dipesan'
+    );
+}
+
+
+
+/* =========================
+   DATA DESTINASI
+========================= */
+
+const kategoriDestinasi = {
+
+    Pantai: [
+        "Pantai Kuta",
+        "Pantai Pink",
+        "Pantai Pandawa",
+        "Pantai Parangtritis"
+    ],
+
+    Gunung: [
+        "Gunung Bromo",
+        "Gunung Rinjani",
+        "Gunung Semeru",
+        "Gunung Merapi"
+    ],
+
+    Kota: [
+        "Jakarta",
+        "Bandung",
+        "Yogyakarta",
+        "Surabaya"
+    ],
+
+    "Luar Negeri": [
+        "Tokyo",
+        "Seoul",
+        "Paris",
+        "Dubai"
+    ]
+
+};
+
+/* =========================
+   SHOW CATEGORY
+========================= */
+
+function showCategory(kategori){
+
+    const popup =
+    document.getElementById(
+        'destinationPopup'
+    );
+
+    const title =
+    document.getElementById(
+        'popupTitle'
+    );
+
+    const list =
+    document.getElementById(
+        'destinationList'
+    );
+
+    title.innerText =
+    kategori;
+
+    list.innerHTML = '';
+
+    kategoriDestinasi[kategori]
+    .forEach(destinasi => {
+
+        list.innerHTML += `
+
+            <div class="destination-option"
+            onclick="pilihDestinasi('${destinasi}')">
+
+                ✈ ${destinasi}
+
+            </div>
+
+        `;
+
+    });
+
+    popup.style.display = 'flex';
+
+}
+
+/* =========================
+   PILIH DESTINASI
+========================= */
+
+function pilihDestinasi(destinasi){
+
+    document.querySelector(
+        '.search-item input[type="text"]'
+    ).value = destinasi;
+
+    closeDestinationPopup();
+
+    showNotif(
+        '📍 Destinasi Dipilih',
+        destinasi
+    );
+
+}
+
+/* =========================
+   DATA DESTINASI
+========================= */
+
+const destinations = {
+
+    Gunung: [
+
+        {
+
+            nama: "Gunung Bromo",
+
+            lokasi: "Jawa Timur",
+
+            harga: "Rp 750.000",
+
+            rating: "4.9 ★",
+
+            gambar:
+            "https://images.unsplash.com/photo-1532186651327-6ac23687d189?q=80&w=1200",
+
+            deskripsi:
+            "Nikmati sunrise terbaik dengan pemandangan pegunungan yang indah."
+
+        },
+
+        {
+
+            nama: "Gunung Rinjani",
+
+            lokasi: "Lombok",
+
+            harga: "Rp 1.200.000",
+
+            rating: "4.8 ★",
+
+            gambar:
+            "https://images.unsplash.com/photo-1506744038136-46273834b3fb?q=80&w=1200",
+
+            deskripsi:
+            "Pendakian populer dengan danau dan panorama luar biasa."
+
+        },
+
+        {
+
+    nama: "Gunung Semeru",
+
+    lokasi: "Jawa Timur",
+
+    harga: "Rp 1.350.000",
+
+    rating: "5.0 ★",
+
+    gambar:
+    "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?q=80&w=1200",
+
+    deskripsi:
+    "Gunung tertinggi di Pulau Jawa dengan pemandangan alam menakjubkan."
+
+}
+
+    ],
+
+    Pantai: [
+
+        {
+
+            nama: "Pantai Kuta",
+
+            lokasi: "Bali",
+
+            harga: "Rp 950.000",
+
+            rating: "4.9 ★",
+
+            gambar:
+            "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?q=80&w=1200",
+
+            deskripsi:
+            "Pantai populer dengan sunset terbaik dan suasana santai."
+
+        },
+
+        {
+
+            nama: "Pantai Pink",
+
+            lokasi: "Lombok",
+
+            harga: "Rp 1.100.000",
+
+            rating: "4.7 ★",
+
+            gambar:
+            "https://images.unsplash.com/photo-1493558103817-58b2924bce98?q=80&w=1200",
+
+            deskripsi:
+            "Pantai unik dengan pasir berwarna pink yang langka."
+
+        },
+
+        {
+
+    nama: "Pantai Pandawa",
+
+    lokasi: "Bali",
+
+    harga: "Rp 1.050.000",
+
+    rating: "4.9 ★",
+
+    gambar:
+"https://images.unsplash.com/photo-1500375592092-40eb2168fd21?q=80&w=1200",
+
+    deskripsi:
+    "Pantai indah dengan pasir putih dan air laut biru jernih."
+
+}
+
+        
+
+    ],
+    Kota: [
+
+    {
+
+        nama: "Yogyakarta",
+
+        lokasi: "DIY Yogyakarta",
+
+        harga: "Rp 850.000",
+
+        rating: "4.9 ★",
+
+        gambar:
+        "https://images.unsplash.com/photo-1555899434-94d1368aa7af?q=80&w=1200",
+
+        deskripsi:
+        "Kota budaya dengan wisata sejarah dan kuliner terkenal."
+
+    },
+
+    {
+
+        nama: "Bandung",
+
+        lokasi: "Jawa Barat",
+
+        harga: "Rp 780.000",
+
+        rating: "4.8 ★",
+
+        gambar:
+        "https://images.unsplash.com/photo-1512453979798-5ea266f8880c?q=80&w=1200",
+
+        deskripsi:
+        "Udara sejuk, cafe aesthetic, dan wisata modern."
+
+    },
+
+    {
+
+        nama: "Jakarta",
+
+        lokasi: "DKI Jakarta",
+
+        harga: "Rp 950.000",
+
+        rating: "4.7 ★",
+
+        gambar:
+        "https://images.unsplash.com/photo-1555217851-6141535bd771?q=80&w=1200",
+
+        deskripsi:
+        "Kota metropolitan dengan hiburan dan pusat belanja lengkap."
+
+    }
+
+],
+
+"Luar Negeri": [
+
+    {
+
+        nama: "Tokyo",
+
+        lokasi: "Jepang",
+
+        harga: "Rp 5.500.000",
+
+        rating: "5.0 ★",
+
+        gambar:
+        "https://images.unsplash.com/photo-1540959733332-eab4deabeeaf?q=80&w=1200",
+
+        deskripsi:
+        "Kota futuristik dengan budaya Jepang yang unik."
+
+    },
+
+    {
+
+        nama: "Paris",
+
+        lokasi: "Prancis",
+
+        harga: "Rp 7.500.000",
+
+        rating: "4.9 ★",
+
+        gambar:
+        "https://images.unsplash.com/photo-1502602898657-3e91760cbb34?q=80&w=1200",
+
+        deskripsi:
+        "Nikmati suasana romantis dan ikon Menara Eiffel."
+
+    },
+
+    {
+
+        nama: "Seoul",
+
+        lokasi: "Korea Selatan",
+
+        harga: "Rp 6.200.000",
+
+        rating: "4.8 ★",
+
+        gambar:
+        "https://images.unsplash.com/photo-1549693578-d683be217e58?q=80&w=1200",
+
+        deskripsi:
+        "Kota modern dengan budaya K-pop dan street food terkenal."
+
+    }
+
+]
+
+};
+
+/* =========================
+   SHOW DESTINATIONS
+========================= */
+function showDestinations(category){
+
+    const result =
+    document.getElementById(
+        'destinationResult'
+    );
+
+    const title =
+    document.getElementById(
+        'destinationTitle'
+    );
+
+    const grid =
+    document.getElementById(
+        'destinationGrid'
+    );
+
+    title.innerText =
+    "Destinasi " + category;
+
+    grid.innerHTML = '';
+
+    destinations[category]
+    .forEach(item => {
+
+        grid.innerHTML += `
+
+            <div class="destination-card-modern">
+
+                <img
+                src="${item.gambar}">
+
+                <div class="destination-content-modern">
+
+                    <div class="destination-rating">
+                        ${item.rating}
+                    </div>
+
+                    <h3>
+                        ${item.nama}
+                    </h3>
+
+                    <span class="destination-location">
+                        📍 ${item.lokasi}
+                    </span>
+
+                    <p>
+                        ${item.deskripsi}
+                    </p>
+
+                    <div class="destination-bottom">
+
+                        <h4>
+                            ${item.harga}
+                        </h4>
+
+                        <button
+                        onclick="pilihDestinasi('${item.nama}')">
+
+                            Pilih
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        `;
+
+    });
+
+    result.style.display = 'block';
+
+    result.scrollIntoView({
+        behavior:'smooth'
+    });
+
+}
+
+/* =========================
+   PILIH DESTINASI
+========================= */
+
+function pilihDestinasi(nama){
+
+    // AUTO ISI TUJUAN
+    document.querySelector(
+        '.search-item input[type="text"]'
+    ).value = nama;
+
+    // TUTUP DESTINASI
+    document.getElementById(
+        'destinationResult'
+    ).style.display = 'none';
+
+    // SCROLL KE SEARCH BOX
+    document.querySelector(
+        '.search-box'
+    ).scrollIntoView({
+
+        behavior: 'smooth'
+
+    });
+
+    // FOKUS KE TANGGAL BERANGKAT
+    document.querySelectorAll(
+        '.search-item input[type="date"]'
+    )[0].focus();
+
+    // NOTIF
+    showNotif(
+        '📍 Destinasi Dipilih',
+        nama + ' siap dipesan'
+    );
+
+}
+
+/* =========================
+   CLOSE POPUP
+========================= */
+function closeDestinationPopup(){
+
+    document.getElementById(
+        'destinationPopup'
+    ).style.display = 'none';
+
+}
+
+
+function searchTrip(){
+
+    // CEK LOGIN
+    if(!currentUser){
+
+        showNotif(
+            '🔒 Login Dulu',
+            'Silakan login terlebih dahulu untuk memesan tiket'
+        );
+
+        showLogin();
+
+        return;
+    }
+
+    const tujuan =
+    document.querySelector(
+        '.search-item input[type="text"]'
+    ).value;
+
+    const tanggalBerangkat =
+    document.querySelectorAll(
+        '.search-item input[type="date"]'
+    )[0].value;
+
+    const tanggalPulang =
+    document.querySelectorAll(
+        '.search-item input[type="date"]'
+    )[1].value;
+
+    // VALIDASI
+    if(
+        tujuan === '' ||
+        tanggalBerangkat === '' ||
+        tanggalPulang === ''
+    ){
+
+        showNotif(
+            '⚠ Peringatan',
+            'Lengkapi data perjalanan terlebih dahulu'
+        );
+
+        return;
+    }
+
+    // GABUNG SEMUA DESTINASI
+    const semuaDestinasi = [
+
+        ...destinations.Gunung,
+        ...destinations.Pantai,
+        ...destinations.Kota,
+        ...destinations["Luar Negeri"]
+
+    ];
+
+    // URUTKAN:
+    semuaDestinasi.sort((a,b)=>{
+
+        const cocokA =
+        a.nama.toLowerCase()
+        .includes(
+            tujuan.toLowerCase()
+        );
+
+        const cocokB =
+        b.nama.toLowerCase()
+        .includes(
+            tujuan.toLowerCase()
+        );
+
+        if(cocokA && !cocokB){
+
+            return -1;
+
+        }
+
+        if(!cocokA && cocokB){
+
+            return 1;
+
+        }
+
+        return 0;
+
+    });
+
+    const ticketList =
+    document.querySelector(
+        '.ticket-list'
+    );
+
+    ticketList.innerHTML = '';
+
+    // LOOP TIKET
+    semuaDestinasi.forEach(item => {
+
+        ticketList.innerHTML += `
+
+            <div class="ticket-card-modern">
+
+                <img
+                src="${item.gambar}">
+
+                <div class="ticket-modern-content">
+
+                    <div>
+
+                        <h3>
+                            ${item.nama}
+                        </h3>
+
+                        <p>
+                            📍 ${item.lokasi}
+                        </p>
+
+                        <span>
+                            ⭐ ${item.rating}
+                        </span>
+
+                    </div>
+
+                    <div class="ticket-modern-bottom">
+
+                        <h2>
+                            ${item.harga}
+                        </h2>
+
+                        <button
+                        onclick="bookTicket()">
+
+                            Pesan Tiket
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        `;
+
+    });
+
+    // TAMPILKAN POPUP
+    ticketPopup.style.display = "flex";
+
+}
+</script>
+
+
+<script src="script.js"></script>
+</body>
+</html>

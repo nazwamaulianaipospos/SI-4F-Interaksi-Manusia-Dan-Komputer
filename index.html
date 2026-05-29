@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ExploreID</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<!-- NAVBAR -->
+<header class="navbar">
+    <div class="logo">
+    <div class="logo-icon">
+        ✈
+    </div>
+
+    <div class="logo-text">
+        <h2>ExploreID</h2>
+        <p>Jelajahi Dunia, Ciptakan Cerita</p>
+    </div>
+</div>
+
+    <nav class="nav-menu">
+        <a href="#beranda">Beranda</a>
+        <a href="destinasi.html">Destinasi</a>
+        <a href="promo.html">Promo</a>
+        <a href="#tentang">Tentang Kami</a>
+        <a href="#kontak">Kontak</a>
+    </nav>
+
+    <div style="display:flex;align-items:center;gap:10px;position:relative;">
+    <a href="profile.html" class="user-profile">
+    <img src="nazwa.jpeg" alt="profile">
+    <span>Nazwa Maulia</span>
+</a>
+    <!-- HAMBURGER MENU -->
+    <div class="menu-wrapper">
+        <div class="menu-btn" onclick="toggleMenu()">
+            ☰
+        </div>
+
+        <div class="menu-dropdown" id="menuDropdown">
+
+    <div class="menu-header">
+        ⚙ Pengaturan
+    </div>
+
+    <div class="menu-content">
+        <p onclick="openMenuPage('profil')">
+            Profil Saya
+        </p>
+
+        <p onclick="openMenuPage('keamanan')">
+            Keamanan Akun
+        </p>
+
+        <p onclick="openMenuPage('pembayaran')">
+            Pembayaran
+        </p>
+
+        <hr>
+
+        <p onclick="openMenuPage('bahasa')">
+            Bahasa
+        </p>
+
+        <p onclick="openMenuPage('tema')">
+            Tema
+        </p>
+
+        <p onclick="openMenuPage('notifikasi')">
+            Notifikasi
+        </p>
+
+        <p onclick="openMenuPage('lokasi')">
+            Lokasi
+        </p>
+
+        <hr>
+
+        <p onclick="openMenuPage('bantuan')">
+            Bantuan
+        </p>
+
+        <p onclick="openMenuPage('tentang')">
+            Tentang Aplikasi
+        </p>
+
+        <p onclick="openMenuPage('privasi')">
+            Kebijakan Privasi
+        </p>
+
+        <hr>
+
+        <p onclick="showDaftarFromMenu()">
+            Ganti Akun
+        </p>
+
+        <p onclick="logoutUser()">
+            Logout
+        </p>
+    </div>
+</div>
+</div>
+</header>
+
+<!-- MENU PAGE -->
+<div class="menu-page" id="menuPage">
+    <div class="menu-page-box">
+        <div class="menu-page-top">
+            <h2 id="menuPageTitle">
+                Judul
+            </h2>
+
+            <span onclick="closeMenuPage()">
+                ✕
+            </span>
+        </div>
+
+        <div class="menu-page-content"
+        id="menuPageContent">
+        </div>
+    </div>
+</div>
+
+
+<!-- HERO -->
+<section class="hero" id="beranda">
+
+    <!-- BACKGROUND EFFECT LAYER -->
+    <div class="hero-bg"></div>
+
+    <!-- KIRI TEXT -->
+    <div class="hero-text">
+        <h1>Temukan Liburan Impianmu</h1>
+        <p>
+          Jelajahi destinasi terbaik di Indonesia dan dunia dengan harga terjangkau,
+            pengalaman nyaman, dan perjalanan yang tak terlupakan.
+        </p>
+        <a href="destinasi.html" class="hero-btn">
+            Jelajahi Sekarang →
+        </a>
+    </div>
+
+    <!-- KANAN SLIDER -->
+    <div class="hero-slider">
+        <button class="nav left" onclick="prevSlide()">❮</button>
+        <div class="slides">
+            <div class="slide active" style="background-image:url('jepang.jpg')"></div>
+            <div class="slide" style="background-image:url('pantai2.jpg')"></div>
+            <div class="slide" style="background-image:url('kota.jpg')"></div>
+            <div class="slide" style="background-image:url('gununf.jpg')"></div>
+        </div>
+        <button class="nav right" onclick="nextSlide()">❯</button>
+        <div class="dots"></div>
+    </div>
+</section>
+
+<!-- TENTANG -->
+<section class="about" id="tentang">
+    <div class="about-content">
+        <h2>
+            Tentang ExploreID
+        </h2>
+
+        <div class="about-line"></div>
+        <p>
+            ExploreID hadir untuk membantu para traveler menemukan
+            pengalaman liburan terbaik dengan cara yang lebih modern,
+            nyaman, dan premium. Kami menghadirkan destinasi pilihan,
+            promo eksklusif, hingga pengalaman wisata yang tak terlupakan.
+        </p>
+        <p>
+            Dengan desain modern dan layanan terpercaya, ExploreID
+            menjadi partner perjalanan terbaik untuk menjelajahi
+            keindahan Indonesia maupun dunia.
+        </p>
+
+        <div class="about-stats">
+            <div class="about-card">
+                <h3>10K+</h3>
+                <span>Traveler Bergabung</span>
+            </div>
+
+            <div class="about-card">
+                <h3>500+</h3>
+                <span>Destinasi Populer</span>
+            </div>
+
+            <div class="about-card">
+                <h3>4.9★</h3>
+                <span>Rating Pengguna</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- TESTIMONI -->
+<section class="testimoni-container" id="testimoni">
+    <!-- CARD 1 -->
+    <div class="testimoni-card">
+        <div class="quote-icon">“</div>
+        <div class="testimoni-profile">
+            <img src="https://randomuser.me/api/portraits/women/44.jpg">
+            <div>
+                <h3>Clara Putri</h3>
+                <span>Traveler Indonesia</span>
+            </div>
+        </div>
+
+        <div class="rating">
+            ★★★★★
+        </div>
+
+        <p>
+            Liburan jadi jauh lebih mudah dan premium.
+            Tampilan websitenya elegan dan nyaman dipakai.
+        </p>
+    </div>
+
+    <!-- CARD 2 -->
+    <div class="testimoni-card">
+        <div class="testimoni-profile">
+            <img src="https://randomuser.me/api/portraits/men/32.jpg">
+            <div>
+                <h3>Rizky Ramadhan</h3>
+                <span>Digital Nomad</span>
+            </div>
+        </div>
+
+        <div class="rating">
+            ★★★★★
+        </div>
+
+        <p>
+            Website travel paling modern yang pernah saya coba.
+            Animasi dan desainnya terasa mahal banget.
+        </p>
+    </div>
+
+    <!-- CARD 3 -->
+    <div class="testimoni-card">
+        <div class="testimoni-profile">
+            <img src="https://randomuser.me/api/portraits/women/68.jpg">
+            <div>
+                <h3>Nadira Aulia</h3>
+                <span>Travel Blogger</span>
+            </div>
+        </div>
+
+        <div class="rating">
+            ★★★★★
+        </div>
+
+        <p>
+            Sangat membantu menemukan destinasi terbaik.
+            Pengalaman browsing jadi lebih menyenangkan.
+        </p>
+    </div>
+
+    <!-- CARD 4 -->
+    <div class="testimoni-card">
+        <div class="testimoni-profile">
+            <img src="https://randomuser.me/api/portraits/men/45.jpg">
+            <div>
+                <h3>Fajar Pratama</h3>
+                <span>Backpacker</span>
+            </div>
+        </div>
+
+        <div class="rating">
+            ★★★★★
+        </div>
+
+        <p>
+            Promo yang diberikan keren dan tampilannya
+            benar-benar seperti website travel internasional.
+        </p>
+    </div>
+</section>
+
+<!-- FOOTER -->
+ <footer>
+    <div class="footer-wrapper" id="kontak">
+        <!-- ABOUT -->
+        <div class="footer-about">
+            <div class="footer-logo">
+                <div class="footer-logo-icon">
+                    ✈
+                </div>
+
+                <div class="footer-logo-text">
+                    <h2>ExploreID</h2>
+                    <span>PREMIUM TRAVEL EXPERIENCE</span>
+                </div>
+            </div>
+
+            <p>
+                ExploreID menghadirkan pengalaman traveling modern,
+                elegan, dan premium untuk membantu menemukan
+                destinasi impian dengan mudah dan nyaman.
+            </p>
+            <div class="social-container">
+
+    <a href="#" class="social-card">
+        <img
+        src="https://cdn-icons-png.flaticon.com/512/2111/2111463.png">
+    </a>
+
+    <a href="#" class="social-card">
+        <img
+        src="https://cdn-icons-png.flaticon.com/512/733/733547.png">
+    </a>
+
+    <a href="#" class="social-card">
+        <img
+        src="https://cdn-icons-png.flaticon.com/512/733/733579.png">
+    </a>
+
+    <a href="#" class="social-card">
+        <img
+        src="https://cdn-icons-png.flaticon.com/512/1384/1384060.png">
+    </a>
+</div>
+
+        </div>
+        <!-- MENU -->
+        <div>
+            <h3 class="footer-title">
+                Explore
+            </h3>
+
+            <div class="footer-links">
+                <a href="#home">✦ Beranda</a>
+                <a href="#kategori">✦ Kategori</a>
+                <a href="#destinasi">✦ Destinasi</a>
+                <a href="#tentang">✦ Tentang Kami</a>
+            </div>
+        </div>
+
+        <!-- BANTUAN -->
+        <div>
+            <h3 class="footer-title">
+                Bantuan
+            </h3>
+            <div class="footer-links">
+                <a href="#">✦ FAQ</a>
+                <a href="#">✦ Privacy Policy</a>
+                <a href="#">✦ Terms & Condition</a>
+                <a href="#kontak">✦ Contact</a>
+            </div>
+        </div>
+
+        <!-- NEWSLETTER -->
+        <div class="footer-newsletter">
+            <h3 class="footer-title">
+                Newsletter
+            </h3>
+            <p>
+                Dapatkan promo wisata dan destinasi terbaru
+                langsung ke email kamu.
+            </p>
+            <input
+            type="email"
+            placeholder="Masukkan email">
+            <button>
+                Subscribe Sekarang
+            </button>
+        </div>
+    </div>
+
+    <!-- COPYRIGHT -->
+    <div class="footer-bottom">
+        <div class="footer-copy">
+            © 2026 ExploreID • All Rights Reserved | NAZWA MAULIA NAIPOSPOS (24220095)
+        </div>
+
+        <div class="footer-extra">
+            <a href="#">Privacy</a>
+            <a href="#">Terms</a>
+            <a href="#">Support</a>
+        </div>
+    </div>
+</footer>
+
+<div class="travel-chatbot">
+    <!-- BUTTON -->
+    <button class="chatbot-toggle" onclick="toggleChatbot()">
+        💬
+    </button>
+
+    <!-- BOX -->
+    <div class="chatbot-box" id="chatbotBox">
+        <!-- TOP -->
+        <div class="chatbot-top">
+            <div class="chatbot-profile">
+                <div class="bot-avatar">
+                    ✈
+                </div>
+
+                <div>
+                    <h3>Travel Assistant</h3>
+                    <span>Online Sekarang</span>
+                </div>
+            </div>
+
+            <button onclick="toggleChatbot()">
+                ✕
+            </button>
+        </div>
+
+        <!-- CHAT -->
+        <div class="chatbot-body" id="chatBody">
+            <div class="bot-message">
+                Halo 👋 Selamat datang di TravelGo Premium.<br><br>
+
+                Mau liburan ke mana hari ini?
+            </div>
+
+            <!-- QUICK MENU -->
+            <div class="quick-menu">
+                <button onclick="sendQuick('Promo terbaru')">
+                    🎁 Promo
+                </button>
+
+                <button onclick="sendQuick('Destinasi populer')">
+                    🌍 Destinasi
+                </button>
+
+                <button onclick="sendQuick('Pesan tiket')">
+                    🎫 Tiket
+                </button>
+
+                <button onclick="sendQuick('Hotel terbaik')">
+                    🏨 Hotel
+                </button>
+            </div>
+        </div>
+
+        <!-- INPUT -->
+        <div class="chatbot-input">
+            <input
+            type="text"
+            id="chatInput"
+            placeholder="Tulis pesan..."
+            onkeypress="handleChat(event)">
+
+            <button onclick="sendMessage()">
+                ➤
+            </button>
+        </div>
+    </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

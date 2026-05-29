@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Promo</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!--BACK TO HOME-->
+<div class="back-home">
+    <a href="index.html">
+        ← Kembali ke Beranda
+    </a>
+</div>
+    <!-- PROMO -->
+<section class="promo" id="promo">
+    <div class="promo-box">
+        <div class="promo-header">
+            <div class="promo-icon">
+                🎁
+            </div>
+            <div>
+                <h2>Promo Liburan Spesial</h2>
+                <p>Nikmati promo terbaik untuk perjalanan impianmu</p>
+            </div>
+        </div>
+
+        <div class="promo-banner">
+            <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?q=80&w=1200">
+            <div class="promo-info">
+                <span class="promo-badge">
+                    DISKON 50%
+                </span>
+                <h3>Bali Summer Holiday</h3>
+                <p>
+                    Promo tiket dan hotel mulai dari Rp999.000
+                </p>
+                <button onclick="openPromo()">
+                    Klaim Promo
+                </button>
+            </div>
+        </div>
+
+        <div class="promo-list">
+            <div class="promo-item">
+                ✈ Tiket Pesawat Murah
+            </div>
+
+            <div class="promo-item">
+                🏨 Hotel Premium
+            </div>
+
+            <div class="promo-item">
+                🌴 Wisata Populer
+            </div>
+        </div>
+    </div>
+
+    <div class="reason-box">
+        <h2>Kenapa Pilih Kami?</h2>
+
+        <div class="reason-item">
+            ⚡ Pemesanan cepat & mudah
+        </div>
+
+        <div class="reason-item">
+            💎 Harga terbaik setiap hari
+        </div>
+
+        <div class="reason-item">
+            🛡 Transaksi aman terpercaya
+        </div>
+
+        <div class="reason-item">
+            🌍 Banyak destinasi populer
+        </div>
+    </div>
+</section>
+
+<!-- PROMO POPUP -->
+<div id="promoPopup" class="promo-popup">
+    <div class="promo-box-popup">
+        <!-- TOP -->
+        <div class="promo-top">
+            <h2>
+                🎁 Promo Spesial
+            </h2>
+            <span onclick="closePromo()">
+                ✕
+            </span>
+        </div>
+
+        <!-- LIST -->
+        <div class="promo-lis">
+            <!-- ITEM -->
+            <div class="promo-ite">
+                <div class="promo-left">
+                    <h3>
+                        DISKON 50%
+                    </h3>
+                    <p>
+                        Untuk tiket Bali & Lombok
+                    </p>
+                </div>
+
+                <button onclick="claimPromo('DISKON 50%')">
+                    Klaim
+                </button>
+            </div>
+
+            <!-- ITEM -->
+            <div class="promo-ite">
+                <div class="promo-left">
+                    <h3>
+                        Cashback 30%
+                    </h3>
+                    <p>
+                        Minimal transaksi Rp 2jt
+                    </p>
+                </div>
+                <button onclick="claimPromo('Cashback 30%')">
+                    Klaim
+                </button>
+            </div>
+
+            <!-- ITEM -->
+            <div class="promo-ite">
+                <div class="promo-left">
+                    <h3>
+                        Voucher Hotel Gratis
+                    </h3>
+                    <p>
+                        Khusus perjalanan Jepang
+                    </p>
+                </div>
+
+                <button onclick="claimPromo('Voucher Hotel Gratis')">
+                    Klaim
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+    <script src="script.js"></script>
+</body>
+</html>
